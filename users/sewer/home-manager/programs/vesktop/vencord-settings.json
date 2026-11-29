@@ -333,9 +333,6 @@
         "DontRoundMyTimestamps": {
             "enabled": false
         },
-        "ExpressionCloner": {
-            "enabled": false
-        },
         "F8Break": {
             "enabled": false
         },
@@ -615,9 +612,6 @@
         "NoMiddleClickPaste": {
             "enabled": false
         },
-        "TenorGifSearch": {
-            "enabled": false
-        },
         "ConcatenatedComponentExtractor": {
             "enabled": true
         },
@@ -626,6 +620,12 @@
         },
         "NoticesAPI": {
             "enabled": true
+        },
+        "ExpressionManager": {
+            "enabled": false
+        },
+        "GifProviderSwitcher": {
+            "enabled": false
         }
     },
     "notifications": {
@@ -638,12 +638,13 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1790098459680
+        "settingsSyncVersion": 1795358718819
     },
     "enabledThemes": [],
     "uiElements": {
         "chatBarButtons": {},
         "messagePopoverButtons": {}
     },
-    "windowsMaterial": "none"
+    "windowsMaterial": "none",
+    "nativeTitleBar": false
 }

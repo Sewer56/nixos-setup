@@ -88,6 +88,27 @@ hl.bind("SUPER + CTRL + down", hl.dsp.window.resize({ x = 0, y = 50, relative = 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true }) -- Left drag: move window
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true }) -- Right drag: resize window
 
+-- Super + M toggles numpad mouse keys (BTD6).
+local function mouseCommand(args)
+  return hl.dsp.exec_cmd("YDOTOOL_SOCKET=/run/ydotoold/socket exec @ydotool@ " .. args)
+end
+
+local mouseKeysToggle = "SUPER + M"
+hl.bind(mouseKeysToggle, hl.dsp.submap("mouse-keys"))
+hl.define_submap("mouse-keys", function()
+  hl.bind(mouseKeysToggle, hl.dsp.submap("reset"))
+
+  local function nudge(key, x, y)
+    hl.bind(key, mouseCommand(("mousemove -x %d -y %d"):format(x, y)), { repeating = true })
+  end
+
+  nudge("code:88",  0,  1) -- 2: down
+  nudge("code:83", -1,  0) -- 4: left
+  nudge("code:85",  1,  0) -- 6: right
+  nudge("code:80",  0, -1) -- 8: up
+  hl.bind("code:84", mouseCommand("click 0xC0")) -- 5: left click
+end)
+
 -- Media keys (old bindel: locked + repeating)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true }) -- Volume up
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true }) -- Volume down

@@ -108,6 +108,7 @@ in {
           substitute {
             "@layoutToggle@" = "${layoutToggle}";
             "@touchpadToggle@" = "${touchpadToggle}";
+            "@ydotool@" = lib.getExe pkgs.ydotool;
           }
           ./hyprland/lua/binds.lua;
         rules = rulesFile;
