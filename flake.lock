@@ -654,10 +654,11 @@
         ]
       },
       "locked": {
-        "dirtyRev": "f6b958b900b58cf3977566426f3f07a39f6f072c-dirty",
-        "dirtyShortRev": "f6b958b-dirty",
-        "lastModified": 1795463141,
-        "narHash": "sha256-TrjztscriBtZ9IwzY9jO+ftSNFuth0iouYMfeCotjuY=",
+        "lastModified": 1796150957,
+        "narHash": "sha256-u3ROYeothBRuUpV48suN8mn32nRIXgkci+OcTq14ZvM=",
+        "ref": "refs/heads/main",
+        "rev": "24c8d2df8ef9cd6852306e0f7c39ca310263ebf1",
+        "revCount": 1232,
         "type": "git",
         "url": "file:///home/sewer/nixos/users/sewer/home-manager/programs/opencode"
       },
@@ -706,10 +707,11 @@
     "rust-llm-tidy": {
       "flake": false,
       "locked": {
-        "lastModified": 1790802193,
-        "narHash": "sha256-2nYkINTXsMNDjrUPLfKyMiLZRTk8RPG1RCMMiMPI7Kk=",
-        "rev": "183a0985c3134cc264054587d114cbafd57592a2",
-        "revCount": 546,
+        "lastModified": 1796149303,
+        "narHash": "sha256-ulposQGAEWi8/jINYSPj7d/izlOu6A7m2oHxi41dkQ0=",
+        "ref": "refs/heads/main",
+        "rev": "fc4ad4dc29671c4e583467287bd6894f550a0893",
+        "revCount": 557,
         "type": "git",
         "url": "file:///home/sewer/nixos/users/sewer/home-manager/programs/opencode/tools/rust-llm-tidy"
       },
