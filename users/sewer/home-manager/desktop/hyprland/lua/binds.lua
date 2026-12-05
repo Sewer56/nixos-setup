@@ -15,6 +15,8 @@ hl.bind("SUPER + F", hl.dsp.window.fullscreen()) -- Fullscreen
 hl.bind("SUPER + Space", hl.dsp.window.float({ action = "toggle" })) -- Toggle floating
 hl.bind("SUPER + P", hl.dsp.window.pseudo()) -- Pseudo-tile
 hl.bind("SUPER + T", hl.dsp.exec_cmd(layoutToggle)) -- Toggle between master/dwindle layouts
+hl.bind("SUPER + G", hl.dsp.window.set_prop({ prop = "opaque", value = "1" })) -- Force window fully opaque
+hl.bind("SUPER + SHIFT + G", hl.dsp.window.set_prop({ prop = "opaque", value = "0" })) -- Restore window opacity from rules
 
 -- Focus movement
 hl.bind("SUPER + left", hl.dsp.focus({ direction = "l" })) -- Focus left
