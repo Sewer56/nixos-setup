@@ -57,7 +57,28 @@
     devenv
     spec-kit
     pnpm
-    jetbrains.rider
+
+    # Use JetBrains' patched release until nixpkgs moves past 2026.2.4.
+    (rider.overrideAttrs (old:
+      lib.optionalAttrs (old.version == "2026.2.4") rec {
+        version = "2026.3.1";
+        src = fetchurl {
+          url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
+          sha256 = "2109cb6526e951fafd581f94ca5a1409f58623d52160fac77b3b86a19d8731f2";
+        };
+        passthru = old.passthru // {buildNumber = "263.8311.205";};
+        meta = old.meta // {knownVulnerabilities = [];};
+
+        # The Android debugger uses liblog on the device.
+        # Native Microsoft sign-in needs WebKitGTK 4.0, which nixpkgs removed.
+        buildInputs = old.buildInputs ++ [curl libsecret];
+        autoPatchelfIgnoreMissingDeps = [
+          "liblog.so"
+          "libwebkit2gtk-4.0.so.37"
+          "libjavascriptcoregtk-4.0.so.18"
+          "libsoup-2.4.so.1"
+        ];
+      }))
 
     # Profiling tools
     hotspot
