@@ -648,11 +648,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797267492,
-        "narHash": "sha256-w+LB2z7HbUtH/wKlyNQZYEJkutdCsMcDYPYbMDyaS94=",
-        "ref": "refs/heads/main",
-        "rev": "b50124e021e0b3e94979c516f85413bc4a2f63ac",
-        "revCount": 1237,
+        "dirtyRev": "9b95140ca8ef3b6616dbca4c540820d7ef1f763b-dirty",
+        "dirtyShortRev": "9b95140-dirty",
+        "lastModified": 1797723941,
+        "narHash": "sha256-qY5qVu9bmPbRGZtupQ58kAMb70SxrcLh/YooxLz6R94=",
         "type": "git",
         "url": "file:///home/sewer/nixos/users/sewer/home-manager/programs/opencode"
       },

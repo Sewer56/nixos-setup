@@ -122,7 +122,7 @@ in {
     ];
 
     systemd.user.services.basalt-serve = {
-      Unit.Description = "Basalt LLM server (Swift-Qwen4-35B-A3B NVFP4, 200K context)";
+      Unit.Description = "Basalt LLM server (Swift-Qwen4-35B-A3B NVFP4, 256K context)";
       Unit.PartOf = ["graphical-session.target"];
       Unit.ConditionPathExists = map (file: "%h/${file}") modelFiles;
       Install.WantedBy = ["graphical-session.target"];
@@ -133,7 +133,7 @@ in {
         ExecStart = lib.concatStringsSep " " [
           "${runtime}/bin/basalt serve %h/${modelDir}/${model.file} --alias ${model.alias}"
           "--python ${python}/bin/python --host 0.0.0.0 --port ${port}"
-          "--kv int8 --max-context 204800 --ple-io direct --request-lines"
+          "--kv int8 --max-context 262144 --ple-io direct --request-lines"
           "--lazy --idle-unload 600 --vision dynamic"
         ];
       };
