@@ -10,6 +10,7 @@
     ./desktop/desktop-entries.nix
     ./shell.nix
     ./programs/terminal.nix
+    ./programs/git-ai.nix
     ./programs/starship.nix
     ./programs/monitor.nix
     ./programs/fetch.nix
