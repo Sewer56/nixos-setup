@@ -106,6 +106,11 @@
   # Git configuration
   programs.git = {
     enable = true;
+    signing = {
+      format = "ssh";
+      key = "${config.home.homeDirectory}/.ssh/id_signing";
+      signByDefault = true;
+    };
     settings = {
       user = {
         name = "Sewer56";
